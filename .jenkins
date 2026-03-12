@@ -1,31 +1,25 @@
-</head>
-<body>
-<div class="container">
-<h1>Expense Tracker</h1>
-<input type="text" id="desc" placeholder="Expense Name">
-<input type="number" id="amount" placeholder="Amount">
-<br><br>
-<button onclick="addExpense()">Add Expense</button>
-<h3>Total Expense: $<span id="total">0</span></h3>
-<ul id="list"></ul>
-</div>
-<script>
-let total = 0;
-function addExpense(){
-let desc = document.getElementById("desc").value;
-let amount = parseFloat(document.getElementById("amount").value);
-if(desc=="" || amount==""){
-alert("Enter expense details");
-return;
+pipeline {
+    agent any
+
+    tools {
+        jdk 'JDK'
+        maven 'MAVEN'
+    }
+
+    stages {
+        stage('Build WAR') {
+            steps {
+                bat 'mvn clean package'
+            }
+        }
+
+        stage('Deploy to Tomcat') {
+            steps {
+                bat '''
+                echo Deploying WAR to Tomcat...
+                copy /Y target\\java.war C:\\appache\\apache-tomcat-9.0.115\\webapps\\
+                '''
+            }
+        }
+    }
 }
-total+= amount;
-document.getElementById("total").innerText = total;
-let li = document.createElement("li");
-li.innerText = desc + " - $" + amount;
-document.getElementById("list").appendChild(li);
-document.getElementById("desc").value="";
-document.getElementById("amount").value="";
-}
-</script>
-</body>
-</html>
